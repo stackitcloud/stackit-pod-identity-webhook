@@ -2,10 +2,11 @@
 VERSION               := $(shell git describe --tag --always --dirty)
 REGISTRY              ?= ghcr.io
 IMAGE_ORG             ?= stackitcloud
+IMAGE_REPO            ?= $(REGISTRY)/$(IMAGE_ORG)
 IMAGE_TAGS            := $(VERSION),latest
 IS_DEV                ?= true
 ifeq ($(IS_DEV),true)
-REPO_POSTFIX          := -dev
+IMAGE_REPO            := $(IMAGE_REPO)/stackit-pod-identity-webhook/dev
 IMAGE_TAGS            := $(VERSION)
 endif
 REPO_ROOT             := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
@@ -83,7 +84,7 @@ build: fmt ## Build manager binary.
 images: image-stackit-pod-identity-webhook image-stackit-workload-identity-example-app ## Builds all images
 
 image-%: ## Builds a specific image using ko (e.g., make image-stackit-workload-identity-example-app)
-	KO_DOCKER_REPO=$(REGISTRY)/$(IMAGE_ORG)/$*$(REPO_POSTFIX) \
+	KO_DOCKER_REPO=$(IMAGE_REPO)/$* \
 	go tool ko build --push=$(PUSH) \
 	--image-label org.opencontainers.image.source="https://github.com/stackitcloud/stackit-pod-identity-webhook" \
 	--sbom none -t $(IMAGE_TAGS) \
@@ -93,7 +94,7 @@ image-%: ## Builds a specific image using ko (e.g., make image-stackit-workload-
 
 .PHONY: chart
 chart: $(HELM) $(YQ) ## Builds and pushes helm chart
-	hack/push-chart.sh $(REGISTRY)/$(IMAGE_ORG)/stackit-pod-identity-webhook$(REPO_POSTFIX):$(VERSION) stackit-pod-identity-webhook
+	hack/push-chart.sh $(IMAGE_REPO)/stackit-pod-identity-webhook:$(VERSION) stackit-pod-identity-webhook
 
 .PHONY: artifacts
 artifacts: images chart ## Pushes all artifacts including image and helm chart

@@ -55,7 +55,7 @@ function get_clean_version() {
 function get_oci_base() {
     local repo
     repo=$(get_image_repo)
-    if [[ "$repo" == *"/"* ]]; then
+    if [[ "$repo" == */dev/* ]]; then
         echo "$repo" | rev | cut -d'/' -f2- | rev
     else
         echo "$repo"
