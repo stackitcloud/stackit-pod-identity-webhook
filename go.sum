@@ -891,8 +891,8 @@ github.com/ssgreg/nlreturn/v2 v2.2.1 h1:X4XDI7jstt3ySqGU86YGAURbxw3oTDPK9sPEi6YE
 github.com/ssgreg/nlreturn/v2 v2.2.1/go.mod h1:E/iiPB78hV7Szg2YfRgyIrk1AD6JVMTRkkxBiELzh2I=
 github.com/stackitcloud/stackit-sdk-go/core v0.27.3 h1:BgaCduJ/kPgCMwwqAchd2OZegtCUW/Dx0huFdwcDDl0=
 github.com/stackitcloud/stackit-sdk-go/core v0.27.3/go.mod h1:SzK1EGzuBP/MUgUxLyR0mmqOO3h0RbDH6bst7eyqkXE=
-github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.0 h1:2KvFpXbAw+ZzbYC9NbaRKAroFxjNMgRdWhpR7tLfqzo=
-github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.0/go.mod h1:ls275Sew3qXlnH9J02ft5Ui3FsLg55SQiyp7cvj2J18=
+github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.1 h1:npaP7b+Q7yMCjI2JjLsrX5MTiuC1xURo57OqH0NLshs=
+github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.1/go.mod h1:I72zDUzuoKGRRkgSRlzJ9KuFFJCRhoTtP/2KWKkcT3Q=
 github.com/stbenjam/no-sprintf-host-port v0.3.1 h1:AyX7+dxI4IdLBPtDbsGAyqiTSLpCP9hWRrXQDU4Cm/g=
 github.com/stbenjam/no-sprintf-host-port v0.3.1/go.mod h1:ODbZesTCHMVKthBHskvUUexdcNHAQRXk9NpSsL8p/HQ=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
