@@ -4,7 +4,7 @@ go 1.26.7
 
 require (
 	github.com/onsi/ginkgo/v2 v2.39.0
-	github.com/onsi/gomega v1.46.0
+	github.com/onsi/gomega v1.47.0
 	github.com/stackitcloud/stackit-sdk-go/core v0.27.3
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.1
 	k8s.io/api v0.37.4
