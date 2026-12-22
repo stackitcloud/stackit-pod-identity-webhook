@@ -204,15 +204,13 @@ func createProjectedVolume(validated ValidatedAnnotations) (corev1.Volume, strin
 
 	volume := corev1.Volume{
 		Name: DefaultVolumeName,
-		VolumeSource: corev1.VolumeSource{
-			Projected: &corev1.ProjectedVolumeSource{
-				Sources: []corev1.VolumeProjection{
-					{
-						ServiceAccountToken: &corev1.ServiceAccountTokenProjection{
-							Audience:          validated.Audience,
-							ExpirationSeconds: &validated.ServiceAccountTokenExpiration,
-							Path:              tokenPath,
-						},
+		Projected: &corev1.ProjectedVolumeSource{
+			Sources: []corev1.VolumeProjection{
+				{
+					ServiceAccountToken: &corev1.ServiceAccountTokenProjection{
+						Audience:          validated.Audience,
+						ExpirationSeconds: &validated.ServiceAccountTokenExpiration,
+						Path:              tokenPath,
 					},
 				},
 			},
