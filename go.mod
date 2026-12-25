@@ -3,7 +3,7 @@ module github.com/stackitcloud/stackit-pod-identity-webhook
 go 1.27.0
 
 require (
-	github.com/onsi/ginkgo/v2 v2.40.0
+	github.com/onsi/ginkgo/v2 v2.40.1
 	github.com/onsi/gomega v1.47.2
 	github.com/stackitcloud/stackit-sdk-go/core v0.27.3
 	github.com/stackitcloud/stackit-sdk-go/services/iaas v1.17.1
